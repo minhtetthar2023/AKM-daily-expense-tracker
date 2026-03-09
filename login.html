@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login - Expense Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="auth-page container">
+    <div class="card auth-card">
+      <h2>ဝင်ရန် / Login</h2>
+
+      <form id="login-form">
+        <label>အီးမေးလ် / Email
+          <input type="email" id="login-email" required />
+        </label>
+        <label>စကားဝှက် / Password
+          <input type="password" id="login-password" required />
+        </label>
+        <button class="btn btn-primary" type="submit">ဝင်မည်</button>
+      </form>
+
+      <div class="divider">OR</div>
+
+      <div class="socials">
+        <button id="google-login" class="btn">Sign in with Google</button>
+        <button id="phone-login" class="btn">Phone OTP</button>
+      </div>
+
+      <p>အကောင့်မရှိသေးလား? <a href="signup.html">Sign up</a></p>
+    </div>
+  </div>
+
+  <!-- Phone OTP modal scaffold -->
+  <div id="phone-modal" class="modal hidden">
+    <div class="modal-content card">
+      <h3>Phone Login (OTP)</h3>
+      <div id="recaptcha-container"></div>
+      <label>ဖုန်းနံပါတ် (ဥပမာ +959...)<input id="phone-number" placeholder="+95" /></label>
+      <button id="send-otp" class="btn btn-primary">Send OTP</button>
+
+      <div id="otp-section" class="hidden">
+        <label>OTP Code<input id="otp-code" /></label>
+        <button id="verify-otp" class="btn btn-primary">Verify</button>
+      </div>
+
+      <button id="close-phone-modal" class="btn">Close</button>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="firebase/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

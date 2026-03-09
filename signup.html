@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign Up - Expense Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="auth-page container">
+    <div class="card auth-card">
+      <h2>စာရင်းသွင်းရန် / Sign up</h2>
+
+      <form id="signup-form">
+        <label>အမည် / Full name
+          <input type="text" id="signup-name" required />
+        </label>
+        <label>အီးမေးလ် / Email
+          <input type="email" id="signup-email" required />
+        </label>
+        <label>စကားဝှက် / Password
+          <input type="password" id="signup-password" required />
+        </label>
+
+        <label>ငွေကြေး / Currency
+          <select id="signup-currency">
+            <option value="MMK">MMK (Ks)</option>
+            <option value="USD">USD ($)</option>
+            <option value="THB">THB (฿)</option>
+            <option value="SGD">SGD</option>
+            <option value="EUR">EUR</option>
+          </select>
+        </label>
+
+        <button class="btn btn-primary" type="submit">အကောင့်ဖွင့်မည်</button>
+      </form>
+
+      <div class="divider">OR</div>
+
+      <div class="socials">
+        <button id="google-signup" class="btn">Sign up with Google</button>
+      </div>
+
+      <p>အကောင့်ရှိပြီလား? <a href="login.html">Login</a></p>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+  <script src="firebase/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

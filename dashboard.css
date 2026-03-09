@@ -1,0 +1,8 @@
+/* Dashboard specific styles */
+.stat p{ font-size:1.4rem; font-weight:700; margin:8px 0 0; }
+.chart-card canvas{ width:100% !important; height:260px !important; }
+.recent-list .meta{ color:var(--muted); font-size:0.85rem; }
+.filters{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:12px; }
+.filters label{ font-size:0.9rem; color:var(--muted); }
+.report-controls{ display:flex; gap:8px; align-items:center; margin-bottom:12px; }
+.history-table td.actions{ display:flex; gap:8px; }

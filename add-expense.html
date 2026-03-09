@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Add Expense - Expense Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="topbar small">
+      <h2>ကုန်ကျစရိတ် ထည့်ရန် / Add Expense</h2>
+      <a href="dashboard.html" class="btn">Back</a>
+    </header>
+
+    <main>
+      <div class="card form-card">
+        <form id="expense-form">
+          <label>ပမာဏ / Amount
+            <input type="number" id="expense-amount" step="0.01" required />
+          </label>
+
+          <label>အမျိုးအစား / Category
+            <select id="expense-category"></select>
+            <input id="new-category" placeholder="Add new category (optional)" />
+            <button id="add-category" class="btn small">Add category</button>
+          </label>
+
+          <label>မှတ်စု / Note
+            <input id="expense-note" />
+          </label>
+
+          <label>ရက်စွဲ / Date
+            <input type="date" id="expense-date" required />
+          </label>
+
+          <label>ငွေကြေး / Currency
+            <select id="expense-currency">
+              <option value="MMK">MMK</option>
+              <option value="USD">USD</option>
+              <option value="THB">THB</option>
+              <option value="SGD">SGD</option>
+              <option value="EUR">EUR</option>
+            </select>
+          </label>
+
+          <label>Receipt (optional)
+            <input type="file" id="expense-file" accept="image/*" />
+          </label>
+
+          <input type="hidden" id="editing-id" />
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Save</button>
+            <button id="cancel-edit" class="btn" type="button">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+
+  <script src="firebase/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/expense.js"></script>
+</body>
+</html>

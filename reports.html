@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Reports - Expense Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar small">
+      <h2>အစီရင်ခံစာ / Reports</h2>
+      <a href="dashboard.html" class="btn">Back</a>
+    </header>
+
+    <main>
+      <div class="card">
+        <div class="report-controls">
+          <label>From<input type="month" id="report-from" /></label>
+          <label>To<input type="month" id="report-to" /></label>
+          <button id="generate-report" class="btn btn-primary">Generate</button>
+          <button id="download-pdf" class="btn">Export CSV</button>
+        </div>
+
+        <div class="charts">
+          <div class="card chart-card">
+            <h3>Category Comparison</h3>
+            <canvas id="report-pie"></canvas>
+          </div>
+          <div class="card chart-card">
+            <h3>Monthly Comparison</h3>
+            <canvas id="report-bar"></canvas>
+          </div>
+
+          <div class="card">
+            <h3>Summary</h3>
+            <div id="report-summary"></div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="firebase/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/report.js"></script>
+  <script src="js/chart.js"></script>
+</body>
+</html>

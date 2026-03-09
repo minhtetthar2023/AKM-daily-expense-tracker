@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Expenses - Expense Tracker Pro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/expense.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+  <script src="firebase/firebase-config.js"></script>
+</head>
+<body>
+  <header><h1>Expense Tracker Pro</h1></header>
+  <main class="container" id="expenseList">
+    <!-- List will be populated by JS -->
+  </main>
+
+  <script>
+    async function loadExpenses() {
+      const user = await new Promise((resolve) => auth.onAuthStateChanged((u) => resolve(u)));
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+      const items = await window.expense.getExpenses(user.uid);
+      const el = document.getElementById('expenseList');
+      if (items.length === 0) {
+        el.innerHTML = "<p>No expenses found.</p>";
+        return;
+      }
+      const rows = items.map(e => `
+        <tr>
+          <td>${new Date(e.date).toLocaleDateString()}</td>
+          <td>${e.category}</td>
+          <td>${new Intl.NumberFormat(undefined, { style: "currency", currency: "USD" }).format(e.amount)}</td>
+          <td>${e.description || ""}</td>
+          <td><a href="expense-details.html?id=${e.id}">View</a></td>
+        </tr>
+      `).join("");
+      el.innerHTML = `
+        <h2>All Expenses</h2>
+        <table class="expense-table">
+          <thead><tr><th>Date</th><th>Category</th><th>Amount</th><th>Description</th><th>Actions</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      `;
+    }
+    window.addEventListener('load', loadExpenses);
+  </script>
+  <script src="js/auth.js"></script>
+  <script src="js/expense.js"></script>
+</body>
+</html>

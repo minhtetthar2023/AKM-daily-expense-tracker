@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Expense Tracker - Welcome</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="brand">Expense Tracker</h1>
+      <nav>
+        <a href="login.html" class="btn">ဝင်ရန် / Login</a>
+        <a href="signup.html" class="btn btn-primary">စာရင်းသွင်းရန် / Sign up</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="hero container">
+    <section class="hero-left">
+      <h2>သင့်ပုံမှန် ကုန်ကျစရိတ်များကို အလွယ်တကူ စီမံပါ</h2>
+      <p>Daily, weekly, monthly, yearly summary များနှင့် အမျိုးအစားအလိုက် နောက်ထပ် စာရင်းများ။ မြန်မာ၊ အင်္ဂလိပ် နှင့် ထိုင်းဘာသာများကို ရွေးချယ်နိုင်သည်။</p>
+      <div class="hero-actions">
+        <a href="signup.html" class="btn btn-primary large">စာရင်းသွင်းရန် / Get Started</a>
+        <a href="dashboard.html" class="btn">ပြသချက် / Demo</a>
+      </div>
+    </section>
+    <section class="hero-right">
+      <div class="card">
+        <h3>Features</h3>
+        <ul>
+          <li>Firebase Authentication (Email, Google, Phone OTP)</li>
+          <li>Realtime Firestore expenses</li>
+          <li>Chart.js reports</li>
+          <li>Dark mode & Mobile responsive</li>
+          <li>Multi-currency support (MMK, USD, THB)</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 Expense Tracker • Built with ❤️ • မြန်မာစာပါသည်</p>
+    </div>
+  </footer>
+
+  <script src="firebase/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

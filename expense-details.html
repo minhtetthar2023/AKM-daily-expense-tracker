@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Expense Details - Expense Tracker Pro</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/expense.css" />
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+  <script src="firebase/firebase-config.js"></script>
+</head>
+<body>
+  <header><h1>Expense Tracker Pro</h1></header>
+  <main class="container" id="expenseDetails">
+    <!-- Details will be populated by JS -->
+  </main>
+
+  <script>
+    // Simple fetch by id (pass via query param ?id=EXP_ID)
+    async function loadExpense() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const id = urlParams.get('id');
+      const user = await new Promise((resolve) => auth.onAuthStateChanged((u) => resolve(u)));
+      if (!user) {
+        window.location.href = "login.html";
+        return;
+      }
+      if (!id) return;
+      const doc = await firebase.firestore().collection("expenses").doc(id).get();
+      const data = doc.exists ? doc.data() : null;
+      const el = document.getElementById('expenseDetails');
+      if (data) {
+        el.innerHTML = `
+          <h2>Expense Details</h2>
+          <p><strong>Amount:</strong> ${data.amount}</p>
+          <p><strong>Category:</strong> ${data.category}</p>
+          <p><strong>Description:</strong> ${data.description || ""}</p>
+          <p><strong>Date:</strong> ${new Date(data.date).toLocaleString()}</p>
+          <p><strong>Payment Method:</strong> ${data.paymentMethod || ""}</p>
+          <p><strong>Location:</strong> ${data.location || ""}</p>
+          <button onclick="window.location.href='add-expense.html'">Edit</button>
+        `;
+      } else {
+        el.innerHTML = `<p>Expense not found.</p>`;
+      }
+    }
+    loadExpense();
+  </script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

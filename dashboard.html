@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dashboard - Expense Tracker</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">Expense Tracker</div>
+      <nav>
+        <a href="dashboard.html" class="active">Dashboard</a>
+        <a href="add-expense.html">Add Expense</a>
+        <a href="history.html">History</a>
+        <a href="reports.html">Reports</a>
+        <a href="profile.html">Profile</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <button id="toggle-dark" class="btn">Dark Mode</button>
+        <button id="logout" class="btn">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-content container">
+      <header class="topbar">
+        <div>
+          <h2 id="greeting">မင်္ဂလာပါ!</h2>
+          <p id="user-email"></p>
+        </div>
+        <div class="quick-add">
+          <a href="add-expense.html" class="btn btn-primary large">Add Expense</a>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat card">
+          <h4>ယနေ့စုစုပေါင်း / Today</h4>
+          <p id="total-today">0</p>
+        </div>
+        <div class="stat card">
+          <h4>ယခုအပတ် / Week</h4>
+          <p id="total-week">0</p>
+        </div>
+        <div class="stat card">
+          <h4>ယခုလ / Month</h4>
+          <p id="total-month">0</p>
+        </div>
+        <div class="stat card">
+          <h4>ယခုနှစ် / Year</h4>
+          <p id="total-year">0</p>
+        </div>
+      </section>
+
+      <section class="charts">
+        <div class="card chart-card">
+          <h3>အမျိုးအစားအလိုက် သုံးစွဲမှု (Pie)</h3>
+          <canvas id="category-pie"></canvas>
+        </div>
+        <div class="card chart-card">
+          <h3>လစဉ်လျှောက်လွှာ (Monthly)</h3>
+          <canvas id="monthly-bar"></canvas>
+        </div>
+      </section>
+
+      <section class="recent card">
+        <h3>နောက်ဆုံးထည့်သွင်းခဲ့သော ကုန်ကျစရိတ်များ</h3>
+        <ul id="recent-list" class="recent-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="firebase/firebase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/chart.js"></script>
+  <script src="js/expense.js"></script>
+</body>
+</html>
